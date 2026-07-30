@@ -1,0 +1,21 @@
+# Dependencias de Python (instalar con: pip install -r requirements.txt)
+#
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# Para GPU, instalar la build de PyTorch con CUDA segun la tarjeta (ver pytorch.org).
+
+numpy
+scipy
+scikit-fem        # FEM
+gmsh              # generacion de malla
+meshio            # lectura de mallas
+torch             # PINN (PyTorch)
+matplotlib
+pandas
+psutil            # metricas de RAM / CPU en el benchmark
+nvidia-ml-py      # energia y utilizacion de GPU (NVML); opcional, solo con GPU NVIDIA
+
+# NOTA: la implementacion FEM con FEniCSx (efficiency/fenics_subduccion.py y
+# src/fenicsx_patagon.py) requiere dolfinx, que NO se instala con pip. Usar conda
+# o el contenedor oficial de Docker: docker run -ti dolfinx/dolfinx:stable

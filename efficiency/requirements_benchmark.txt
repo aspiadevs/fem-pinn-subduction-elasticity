@@ -1,0 +1,22 @@
+# Dependencias del benchmark de eficiencia (para correr en un PC normal,
+# con pip/venv). En Patagon NO se usa esto: alla va por contenedores pyxis/enroot.
+#
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements_benchmark.txt
+#
+# --- imprescindibles ---
+numpy
+scipy
+scikit-fem          # FEM
+meshio              # leer malla.msh (no necesita gmsh)
+torch               # PINN. Para GPU instalar la build CUDA desde pytorch.org
+matplotlib          # usado por el modelo (point-in-polygon) y las figuras
+pandas              # consolidar CSV / figuras
+psutil              # RAM y CPU%
+#
+# --- opcionales ---
+nvidia-ml-py        # energia y utilizacion de GPU via NVML (solo con GPU NVIDIA)
+gmsh                # SOLO si se quiere regenerar malla.msh desde cero
+#
+# NOTA: fenics_subduccion.py necesita dolfinx (FEniCSx), que no se instala con pip.
+# Requiere conda/docker: docker run -ti dolfinx/dolfinx:stable
